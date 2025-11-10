@@ -241,29 +241,29 @@ deploy:
 
 ```
 ┌─────────────────────────────────────────────┐
-│        Application Layer                     │
+│        Application Layer                    │
 │  (ADK Agents, Workflows, Tools)             │
 └─────────────────────────────────────────────┘
                     ↓
-┌─────────────────────────────────────────────┐
-│        Integration Layer                     │
+┌────────────────────────────────────────────┐
+│        Integration Layer                   │
 │  ┌──────────────────────────────────────┐  │
-│  │   OllamaADKProvider                   │  │
-│  │   - Model Registry                    │  │
-│  │   - Session Manager                   │  │
-│  │   - Context Handler                   │  │
-│  │   - Rate Limiter                      │  │
-│  │   - Circuit Breaker                   │  │
+│  │   OllamaADKProvider                  │  │
+│  │   - Model Registry                   │  │
+│  │   - Session Manager                  │  │
+│  │   - Context Handler                  │  │
+│  │   - Rate Limiter                     │  │
+│  │   - Circuit Breaker                  │  │
 │  └──────────────────────────────────────┘  │
-└─────────────────────────────────────────────┘
+└────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────┐
-│        Service Layer                         │
+│        Service Layer                        │
 │  (Ollama HTTP Client)                       │
 └─────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────┐
-│     Infrastructure Layer                     │
+│     Infrastructure Layer                    │
 │  (Ollama Server - Local LLM Inference)      │
 └─────────────────────────────────────────────┘
 ```
