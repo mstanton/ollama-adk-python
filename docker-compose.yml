@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  ollama-adk:
+    build: .
+    image: ollama-adk:latest
+    container_name: ollama-adk
+    ports:
+      - "8000:8000"
+      - "11434:11434"
+    volumes:
+      # Persist Ollama models
+      - ollama-models:/root/.ollama
+      # Mount config directory
+      - ./config:/app/config:ro
+      # Mount examples
+      - ./examples:/app/examples:ro
+    environment:
+      # Ollama Configuration
+      - OLLAMA_BASE_URL=http://localhost:11434
+      - DEFAULT_MODEL=llama3.2:3b
+      - PULL_MODEL=llama3.2:3b
+
+      # Context Configuration
+      - DEFAULT_CONTEXT_WINDOW=4096
+      - MAX_HISTORY_MESSAGES=20
+
+      # Performance
+      - ENABLE_REQUEST_BATCHING=false
+      - BATCH_SIZE=5
+
+      # Monitoring
+      - ENABLE_TELEMETRY=true
+      - LOG_LEVEL=INFO
+
+      # Rate Limiting
+      - RATE_LIMIT_ENABLED=true
+      - REQUESTS_PER_MINUTE=60
+    deploy:
+      resources:
+        reservations:
+          # Uncomment for GPU support
+          # devices:
+          #   - driver: nvidia
+          #     count: 1
+          #     capabilities: [gpu]
+          memory: 4G
+        limits:
+          memory: 8G
+    restart: unless-stopped
+
+volumes:
+  ollama-models:
+    driver: local
+
+networks:
+  default:
+    name: ollama-adk-network
