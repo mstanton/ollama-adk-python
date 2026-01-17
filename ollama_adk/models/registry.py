@@ -71,12 +71,12 @@ class ModelRegistry:
 
     # Model recommendations by task type
     TASK_RECOMMENDATIONS = {
-        "quick_responses": ["llama3.2:3b", "phi3:mini"],
+        "quick_responses": ["gemma3:4b", "phi3:mini"],
         "general_purpose": ["mistral:7b", "llama3.1:8b"],
         "complex_reasoning": ["llama3.1:70b", "mixtral:8x7b"],
         "code_generation": ["codellama:13b", "deepseek-coder:6.7b"],
         "embeddings": ["nomic-embed-text", "all-minilm"],
-        "chat": ["llama3.2:3b", "mistral:7b", "openchat"],
+        "chat": ["gemma3:4b", "mistral:7b", "openchat"],
     }
 
     # Known model families and their typical context lengths
@@ -90,6 +90,7 @@ class ModelRegistry:
         "codellama": {"context_length": 16384, "family": "codellama"},
         "deepseek": {"context_length": 16384, "family": "deepseek"},
         "nomic": {"context_length": 8192, "family": "nomic"},
+        "gemma": {"context_length": 8192, "family": "gemma"},
     }
 
     def __init__(self, client: OllamaClient):

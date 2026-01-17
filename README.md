@@ -56,7 +56,7 @@ If you haven't installed Ollama yet:
 curl -fsSL https://ollama.com/install.sh | sh
 
 # Pull a model
-ollama pull llama3.2:3b
+ollama pull gemma3:4b
 ```
 
 ## Usage
@@ -70,7 +70,7 @@ from ollama_adk import OllamaADKProvider, OllamaConfig
 async def main():
     # Configure provider
     config = OllamaConfig(
-        model_name="llama3.2:3b",
+        model_name="gemma3:4b",
         temperature=0.7,
         context_window=4096,
     )
@@ -177,7 +177,7 @@ OLLAMA_BASE_URL=http://localhost:11434
 OLLAMA_TIMEOUT=120
 
 # Model Configuration
-OLLAMA_DEFAULT_MODEL=llama3.2:3b
+OLLAMA_DEFAULT_MODEL=gemma3:4b
 MAX_MODELS_LOADED=3
 MODEL_KEEP_ALIVE=5m
 
@@ -384,7 +384,7 @@ mypy ollama_adk
 
 | Use Case | Recommended Model | Context | Speed |
 |----------|------------------|---------|-------|
-| Quick responses | llama3.2:3b | 4K | Fast |
+| Quick responses | gemma3:4b | 4K | Fast |
 | General purpose | mistral:7b | 8K | Medium |
 | Complex reasoning | llama3.1:70b | 8K | Slow |
 | Code generation | codellama:13b | 16K | Medium |
@@ -414,7 +414,7 @@ ollama serve
 
 ```bash
 # Pull the model
-ollama pull llama3.2:3b
+ollama pull gemma3:4b
 
 # List available models
 ollama list
@@ -422,7 +422,7 @@ ollama list
 
 ### Out of memory errors
 
-- Use smaller models (e.g., `llama3.2:3b` instead of `llama3.1:70b`)
+- Use smaller models (e.g., `gemma3:4b` instead of `llama3.1:70b`)
 - Reduce context window size
 - Limit concurrent sessions
 

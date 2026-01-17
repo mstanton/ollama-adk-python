@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass, field
 from typing import Optional, Dict, Any
-from pydantic import BaseSettings, Field
+from pydantic import Field
+from pydantic_settings import BaseSettings
 
 
 @dataclass
@@ -77,7 +78,7 @@ class OllamaADKSettings(BaseSettings):
 
     # Model Configuration
     default_model: str = Field(
-        default="llama3.2:3b",
+        default="gemma3:4b",
         env="OLLAMA_DEFAULT_MODEL",
         description="Default model to use"
     )

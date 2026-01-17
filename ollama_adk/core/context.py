@@ -181,34 +181,25 @@ class ContextHandler:
         if len(self.messages) <= 2:
             return
 
-        # Calculate how many tokens we need to free
-        available = self.budget.available_for_history
-        current_history_tokens = sum(msg.tokens for msg in self.messages)
-        tokens_to_free = current_history_tokens - available
+        # Target utilization is the compression threshold
+        # We need (history + fixed_tokens) / total <= threshold
+        # history <= (total * threshold) - fixed_tokens
+        fixed_tokens = self.budget.system_tokens + self.budget.tool_tokens + self.budget.completion_tokens
+        target_history_tokens = int((self.context_window * self.compression_threshold) - fixed_tokens)
+        
+        # Ensure we don't go below 0
+        target_history_tokens = max(0, target_history_tokens)
 
-        if tokens_to_free <= 0:
-            return
-
-        # Remove oldest messages until we're under budget
-        tokens_freed = 0
-        messages_to_remove = 0
-
-        for i, msg in enumerate(self.messages):
-            if tokens_freed >= tokens_to_free:
-                break
-            tokens_freed += msg.tokens
-            messages_to_remove += 1
-
-            # Try to remove in pairs
-            if i + 1 < len(self.messages):
-                tokens_freed += self.messages[i + 1].tokens
-                messages_to_remove += 1
-
-        # Remove messages
-        if messages_to_remove > 0:
-            removed = self.messages[:messages_to_remove]
-            self.messages = self.messages[messages_to_remove:]
-            self.budget.history_tokens -= sum(msg.tokens for msg in removed)
+        # Remove oldest messages until we're under target
+        while self.messages and (sum(msg.tokens for msg in self.messages) > target_history_tokens):
+            # Remove in pairs to keep user/assistant consistency
+            if len(self.messages) >= 2:
+                self.messages = self.messages[2:]
+            else:
+                self.messages = self.messages[1:]
+        
+        # Ensure budget is exactly synced
+        self.budget.history_tokens = sum(msg.tokens for msg in self.messages)
 
     def _compress_history(self) -> str:
         """Compress old messages into a summary.

@@ -16,7 +16,7 @@ async def main():
     """Advanced features example."""
 
     config = OllamaConfig(
-        model_name="llama3.2:3b",
+        model_name="gemma3:4b",
         base_url="http://localhost:11434",
     )
 
@@ -82,7 +82,7 @@ async def main():
         print("\n=== Multi-Model Usage ===\n")
 
         # Use different models for different tasks
-        models_to_try = ["llama3.2:3b", "mistral:7b", "phi3:mini"]
+        models_to_try = ["gemma3:4b", "mistral:7b", "phi3:mini"]
 
         for model_name in models_to_try:
             print(f"Testing {model_name}...")

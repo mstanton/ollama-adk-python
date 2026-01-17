@@ -9,7 +9,7 @@ async def main():
 
     # Configure provider
     config = OllamaConfig(
-        model_name="llama3.2:3b",
+        model_name="gemma3:4b",
         temperature=0.7,
         context_window=4096,
     )
@@ -24,9 +24,9 @@ async def main():
         # Multi-turn conversation
         conversation = [
             "My name is Alice.",
-            "What's my name?",
-            "I like the color blue.",
-            "What's my favorite color?",
+            "How deep does the rabbit hole go?",
+            "Where does the air meet the water",
+            "What's light got to do with it?",
         ]
 
         system_prompt = "You are a helpful assistant with a good memory."

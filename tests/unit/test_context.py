@@ -185,20 +185,24 @@ class TestContextHandler:
 
     def test_truncation_on_high_utilization(self):
         """Test that history is truncated when utilization is high."""
-        # Small context window to trigger truncation
+        # Larger context window
         handler = ContextHandler(
-            context_window=100,
-            compression_threshold=0.5,
+            context_window=200,
+            compression_threshold=0.8,
         )
 
-        # Add many messages to exceed threshold
+        # Add messages. Compression threshold is 0.8 of 200 = 160 tokens.
+        # Completion tokens take 40 tokens (20%).
+        # Available for history: 200 - 40 = 160 tokens.
+        # Threshold 0.8 * 200 = 160 tokens.
+        # So it triggers when history > 120 (since 120 + 40 = 160).
         for i in range(20):
             handler.add_message(
                 MessageRole.USER,
-                f"Message {i} with some content to use tokens",
+                f"Long message {i} content that uses a decent amount of tokens per message.",
             )
 
-        # Should have truncated
+        # Truncation should have happened
         assert len(handler.messages) < 20
-        # Budget should be reasonable
-        assert handler.budget.utilization < 1.0
+        # Should be below threshold (0.8)
+        assert handler.budget.utilization <= handler.compression_threshold

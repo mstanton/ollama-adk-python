@@ -9,9 +9,9 @@ class TestOllamaConfig:
 
     def test_default_config(self):
         """Test default configuration values."""
-        config = OllamaConfig(model_name="llama3.2:3b")
+        config = OllamaConfig(model_name="gemma3:4b")
 
-        assert config.model_name == "llama3.2:3b"
+        assert config.model_name == "gemma3:4b"
         assert config.base_url == "http://localhost:11434"
         assert config.temperature == 0.7
         assert config.top_p == 0.9
@@ -43,7 +43,7 @@ class TestOllamaConfig:
     def test_to_dict(self):
         """Test conversion to dictionary."""
         config = OllamaConfig(
-            model_name="llama3.2:3b",
+            model_name="gemma3:4b",
             temperature=0.8,
             top_p=0.95,
             num_predict=100,
@@ -60,7 +60,7 @@ class TestOllamaConfig:
 
     def test_to_dict_without_num_predict(self):
         """Test dictionary conversion without num_predict."""
-        config = OllamaConfig(model_name="llama3.2:3b")
+        config = OllamaConfig(model_name="gemma3:4b")
         config_dict = config.to_dict()
 
         assert "num_predict" not in config_dict
@@ -75,7 +75,7 @@ class TestOllamaADKSettings:
 
         assert settings.ollama_base_url == "http://localhost:11434"
         assert settings.ollama_timeout == 120
-        assert settings.default_model == "llama3.2:3b"
+        assert settings.default_model == "gemma3:4b"
         assert settings.max_models_loaded == 3
         assert settings.model_keep_alive == "5m"
         assert settings.default_context_window == 4096
