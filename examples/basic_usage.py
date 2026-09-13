@@ -9,7 +9,7 @@ async def main():
 
     # Configure Ollama provider
     config = OllamaConfig(
-        model_name="gemma3:4b",
+        model_name="gemma4:26b",
         base_url="http://localhost:11434",
         temperature=0.7,
         context_window=4096,

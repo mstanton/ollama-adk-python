@@ -56,7 +56,7 @@ If you haven't installed Ollama yet:
 curl -fsSL https://ollama.com/install.sh | sh
 
 # Pull a model
-ollama pull gemma3:4b
+ollama pull gemma4:26b
 ```
 
 ## Usage
@@ -70,7 +70,7 @@ from ollama_adk import OllamaADKProvider, OllamaConfig
 async def main():
     # Configure provider
     config = OllamaConfig(
-        model_name="gemma3:4b",
+        model_name="gemma4:26b",
         temperature=0.7,
         context_window=4096,
     )
@@ -177,7 +177,7 @@ OLLAMA_BASE_URL=http://localhost:11434
 OLLAMA_TIMEOUT=120
 
 # Model Configuration
-OLLAMA_DEFAULT_MODEL=gemma3:4b
+OLLAMA_DEFAULT_MODEL=gemma4:26b
 MAX_MODELS_LOADED=3
 MODEL_KEEP_ALIVE=5m
 
